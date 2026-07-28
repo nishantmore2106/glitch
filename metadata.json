@@ -1,0 +1,6 @@
+{
+  "name": "Glitch Cyberpunk Fashion Landing Page",
+  "description": "A luxury futuristic fashion hero banner interface with precision CSS rounded frame geometry, segmented typography, product annotations, and high-end black and white aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

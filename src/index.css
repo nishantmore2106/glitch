@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'XSquare';
+  src: url('/fonts/XSquare.ttf') format('truetype');
+  font-weight: 600; /* semi-bold */
+  font-style: normal;
+}
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-michroma: "Michroma", sans-serif;
+  --font-space: "Space Grotesk", monospace;
+  --font-xsquare: "XSquare", sans-serif;
+
+  /* --- Premium Design Token System --- */
+  
+  /* Strict 8px Spacing Grid */
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+  --spacing-5: 48px;
+  --spacing-6: 64px;
+  --spacing-7: 96px;
+
+  /* Unified Radius System */
+  --radius-frame: 52px;
+  --radius-card-primary: 40px;
+  --radius-card-secondary: 28px;
+  --radius-card-small: 20px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
+
+  /* Typography Scale */
+  --text-display-xxl: 80px;
+  --text-display-xl: 64px;
+  --text-heading: 48px;
+  --text-subheading: 18px;
+  --text-body: 14px;
+  --text-caption: 11px;
+}
+
+/* Global Variables */
+:root {
+  /* Responsive Border Thickness */
+  --border-thick: 14px; 
+}
+@media (min-width: 1024px) {
+  :root {
+    --border-thick: 20px;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --border-thick: 22px;
+  }
+}
+
+@layer utilities {
+  .font-orbitron { font-family: var(--font-orbitron); }
+  .font-michroma { font-family: var(--font-michroma); }
+  .font-space { font-family: var(--font-space); }
+  .font-xsquare { font-family: var(--font-xsquare); }
+
+  /* Inverted concave corner utilities for CNC-machined frame */
+  /* The radius of the fillet should roughly match the card radius for flow */
+  .cnc-fillet-br {
+    width: var(--radius-card-primary);
+    height: var(--radius-card-primary);
+    border-bottom-right-radius: var(--radius-card-primary);
+    box-shadow: 10px 10px 0 10px #ffffff;
+  }
+  .cnc-fillet-bl {
+    width: var(--radius-card-primary);
+    height: var(--radius-card-primary);
+    border-bottom-left-radius: var(--radius-card-primary);
+    box-shadow: -10px 10px 0 10px #ffffff;
+  }
+  .cnc-fillet-tr {
+    width: var(--radius-card-primary);
+    height: var(--radius-card-primary);
+    border-top-right-radius: var(--radius-card-primary);
+    box-shadow: 10px -10px 0 10px #ffffff;
+  }
+  .cnc-fillet-tl {
+    width: var(--radius-card-primary);
+    height: var(--radius-card-primary);
+    border-top-left-radius: var(--radius-card-primary);
+    box-shadow: -10px -10px 0 10px #ffffff;
+  }
+}
+
+/* Base resets for pure black background */
+body, html {
+  background-color: #ffffff;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
